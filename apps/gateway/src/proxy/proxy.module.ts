@@ -16,6 +16,7 @@ function requireEnv(name: string, forbiddenValues: string[] = []): string {
 }
 
 export const INTERNAL_TOKEN_PROVIDER = Symbol('INTERNAL_TOKEN');
+export const USER_SERVICE_URL_PROVIDER = Symbol('USER_SERVICE_URL');
 
 @Module({
   imports: [
@@ -31,6 +32,16 @@ export const INTERNAL_TOKEN_PROVIDER = Symbol('INTERNAL_TOKEN');
     {
       provide: INTERNAL_TOKEN_PROVIDER,
       useFactory: () => requireEnv('INTERNAL_TOKEN', ['change-me-internal-32-bytes-random']),
+    },
+    {
+      provide: USER_SERVICE_URL_PROVIDER,
+      useFactory: () => {
+        const url = process.env.USER_SERVICE_URL;
+        if (!url || url.trim().length === 0) {
+          throw new Error('[gateway] 环境变量 USER_SERVICE_URL 未设置');
+        }
+        return url;
+      },
     },
   ],
 })

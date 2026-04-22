@@ -4,7 +4,7 @@ import { ApiExcludeController } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
-import { INTERNAL_TOKEN_PROVIDER } from './proxy.module';
+import { INTERNAL_TOKEN_PROVIDER, USER_SERVICE_URL_PROVIDER } from './proxy.module';
 import { ProxyService } from './proxy.service';
 
 type FastifyRequestWithUser = FastifyRequest & { user?: AuthUser };
@@ -15,6 +15,7 @@ export class ProxyController {
   constructor(
     private readonly proxy: ProxyService,
     @Inject(INTERNAL_TOKEN_PROVIDER) private readonly internalToken: string,
+    @Inject(USER_SERVICE_URL_PROVIDER) private readonly userServiceUrl: string,
   ) {}
 
   @All('api/user-service/*')
@@ -34,7 +35,7 @@ export class ProxyController {
       return;
     }
 
-    const target = process.env.USER_SERVICE_URL ?? 'http://localhost:3010';
+    const target = this.userServiceUrl;
     const url: string = req.url;
     const relative = url.replace(/^\/api\/user-service/, '');
     const headers: Record<string, string> = {
@@ -42,11 +43,9 @@ export class ProxyController {
       'x-user-id': req.user.userId,
       'x-user-role': req.user.role,
       'x-internal-token': this.internalToken,
+      // TraceIdMiddleware 已保证 x-request-id 字段必然存在
+      'x-request-id': req.headers['x-request-id'] as string,
     };
-    const requestId = req.headers['x-request-id'];
-    if (typeof requestId === 'string') {
-      headers['x-request-id'] = requestId;
-    }
     const result = await this.proxy.forward({
       method: req.method as import('axios').Method,
       targetUrl: target,
@@ -61,17 +60,15 @@ export class ProxyController {
   @All('auth/*')
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
   async proxyAuth(@Req() req: FastifyRequest, @Res() res: FastifyReply): Promise<void> {
-    const target = process.env.USER_SERVICE_URL ?? 'http://localhost:3010';
+    const target = this.userServiceUrl;
     const url: string = req.url;
     const relative = url.replace(/^\/auth/, '/users');
     const headers: Record<string, string> = {
       'content-type': (req.headers['content-type'] as string | undefined) ?? 'application/json',
       'x-internal-token': this.internalToken,
+      // TraceIdMiddleware 已保证 x-request-id 字段必然存在
+      'x-request-id': req.headers['x-request-id'] as string,
     };
-    const requestId = req.headers['x-request-id'];
-    if (typeof requestId === 'string') {
-      headers['x-request-id'] = requestId;
-    }
     const result = await this.proxy.forward({
       method: req.method as import('axios').Method,
       targetUrl: target,
