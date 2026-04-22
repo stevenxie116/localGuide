@@ -1,0 +1,61 @@
+# syntax=docker/dockerfile:1.7
+
+# ==================== build stage ====================
+FROM node:20-alpine AS builder
+
+ARG APP_NAME
+ENV APP_NAME=${APP_NAME}
+
+RUN corepack enable && corepack prepare pnpm@10.33.0 --activate
+
+WORKDIR /workspace
+
+# 复制 workspace 配置
+COPY pnpm-workspace.yaml package.json pnpm-lock.yaml tsconfig.base.json nest-cli.json ./
+
+# 复制所有 libs 和目标 app（pnpm 会只装需要的依赖）
+COPY libs ./libs
+COPY apps/${APP_NAME} ./apps/${APP_NAME}
+
+# 装依赖（frozen-lockfile 保证可重现构建）
+RUN pnpm install --frozen-lockfile --filter "@helpplay/${APP_NAME}..."
+
+# 构建
+RUN pnpm --filter "@helpplay/${APP_NAME}" build
+
+# ==================== runtime stage ====================
+FROM node:20-alpine AS runtime
+
+ARG APP_NAME
+ENV APP_NAME=${APP_NAME}
+ENV NODE_ENV=production
+
+RUN corepack enable && corepack prepare pnpm@10.33.0 --activate
+
+WORKDIR /app
+
+# 复制 workspace 元数据
+COPY --from=builder /workspace/package.json /workspace/pnpm-workspace.yaml /workspace/pnpm-lock.yaml ./
+
+# 只复制目标 app 的 dist 和 package.json
+COPY --from=builder /workspace/apps/${APP_NAME}/dist ./apps/${APP_NAME}/dist
+COPY --from=builder /workspace/apps/${APP_NAME}/package.json ./apps/${APP_NAME}/package.json
+COPY --from=builder /workspace/libs ./libs
+
+# 装运行时依赖（跳过 devDependencies）
+RUN pnpm install --prod --frozen-lockfile --filter "@helpplay/${APP_NAME}..."
+
+# 非 root 运行
+RUN addgroup -S helpplay && adduser -S helpplay -G helpplay
+USER helpplay
+
+# 健康检查（由 orchestrator 使用）
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider "http://localhost:${PORT:-3000}/health" || exit 1
+
+# 优雅退出
+STOPSIGNAL SIGTERM
+
+WORKDIR /app/apps/${APP_NAME}
+
+CMD ["node", "dist/main"]
