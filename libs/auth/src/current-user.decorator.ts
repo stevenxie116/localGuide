@@ -1,0 +1,10 @@
+import { ExecutionContext, createParamDecorator } from '@nestjs/common';
+
+import { AuthUser } from './auth.types';
+
+export const CurrentUser = createParamDecorator(
+  (_data: unknown, ctx: ExecutionContext): AuthUser | undefined => {
+    const req = ctx.switchToHttp().getRequest<{ user?: AuthUser }>();
+    return req?.user;
+  },
+);
