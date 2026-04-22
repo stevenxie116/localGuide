@@ -15,6 +15,8 @@ function requireEnv(name: string, forbiddenValues: string[] = []): string {
   return value;
 }
 
+export const INTERNAL_TOKEN_PROVIDER = Symbol('INTERNAL_TOKEN');
+
 @Module({
   imports: [
     AuthModule.forGateway({
@@ -24,6 +26,12 @@ function requireEnv(name: string, forbiddenValues: string[] = []): string {
     }),
   ],
   controllers: [ProxyController],
-  providers: [ProxyService],
+  providers: [
+    ProxyService,
+    {
+      provide: INTERNAL_TOKEN_PROVIDER,
+      useFactory: () => requireEnv('INTERNAL_TOKEN', ['change-me-internal-32-bytes-random']),
+    },
+  ],
 })
 export class ProxyModule {}
