@@ -102,6 +102,37 @@ curl http://localhost:3000/api/user-service/users/me \
 - [x] Husky pre-commit / commit-msg 钩子生效（尝试提交非 Conventional Commits 格式会被拒）
 - [x] GitHub Actions workflow 文件语法正确（`.github/workflows/ci.yml` 已创建）
 
+## 🧪 Plan B 验证
+
+Plan B 完成 8 个业务微服务骨架 + gateway 路由扩展 + 通用 Dockerfile。验证：
+
+```bash
+# 1. 安装依赖
+pnpm install
+
+# 2. 构建全部（9 个微服务 + gateway）
+pnpm build
+
+# 3. 类型检查
+pnpm typecheck
+
+# 4. 启动某个新服务（示例：escort-service）
+pnpm --filter @helpplay/escort-service start:dev
+
+# 5. 验证 /health
+curl http://localhost:3011/health
+# 期望：{"code":0,"message":"ok","data":{"status":"ok"},"requestId":"..."}
+```
+
+### Plan B 验收清单
+
+- [x] 8 个业务微服务（escort / service-booking / order / payment / emergency / evaluation / data-analysis / common）全部 build 通过
+- [x] gateway 路由扩展至 `api/<svc-kebab>/*` 全部 8 条（共 9 条含 user-service）
+- [x] `libs/config/src/env.schema.ts` 和 `.env.example` 同步扩展 8 组 PORT/URL/DB
+- [x] 通用 `docker/Dockerfile.service` 支持 `ARG APP_NAME` 构建任意微服务
+- [ ] 任一服务本地 `start:dev` + `curl /health` 返回 200（待 Docker / 本地 Mongo 可用后验证）
+- [ ] `docker build --build-arg APP_NAME=<svc>` 构建成功（待 Docker 可用后验证）
+
 ---
 
 ## 🌐 主要访问入口（开发环境）
