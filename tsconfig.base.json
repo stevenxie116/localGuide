@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+    "moduleResolution": "node",
+    "declaration": true,
+    "sourceMap": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "alwaysStrict": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@helpplay/config": ["libs/config/src"],
+      "@helpplay/logger": ["libs/logger/src"],
+      "@helpplay/exceptions": ["libs/exceptions/src"],
+      "@helpplay/mongo": ["libs/mongo/src"],
+      "@helpplay/redis": ["libs/redis/src"],
+      "@helpplay/swagger": ["libs/swagger/src"],
+      "@helpplay/auth": ["libs/auth/src"]
+    }
+  }
+}
