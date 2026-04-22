@@ -1,0 +1,47 @@
+{
+  "name": "helpplay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "地陪服务平台 monorepo",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev:infra": "docker compose -f docker/docker-compose.dev.yml up -d",
+    "dev:infra:down": "docker compose -f docker/docker-compose.dev.yml down",
+    "dev:all": "pnpm -r --parallel --filter './apps/*' run start:dev",
+    "build": "pnpm -r --filter './apps/*' run build",
+    "test": "pnpm -r run test",
+    "test:cov": "pnpm -r run test:cov",
+    "lint": "eslint \"{apps,libs}/**/*.ts\" --max-warnings 0",
+    "lint:fix": "eslint \"{apps,libs}/**/*.ts\" --fix",
+    "typecheck": "pnpm -r run typecheck",
+    "format": "prettier --write \"{apps,libs}/**/*.{ts,json,md}\"",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.5.0",
+    "@commitlint/config-conventional": "^19.5.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "husky": "^9.1.6",
+    "lint-staged": "^15.2.10",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  },
+  "lint-staged": {
+    "{apps,libs}/**/*.ts": [
+      "eslint --fix --max-warnings 0",
+      "prettier --write"
+    ],
+    "{apps,libs}/**/*.{json,md}": [
+      "prettier --write"
+    ]
+  }
+}
