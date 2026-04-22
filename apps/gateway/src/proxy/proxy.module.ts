@@ -17,6 +17,14 @@ function requireEnv(name: string, forbiddenValues: string[] = []): string {
 
 export const INTERNAL_TOKEN_PROVIDER = Symbol('INTERNAL_TOKEN');
 export const USER_SERVICE_URL_PROVIDER = Symbol('USER_SERVICE_URL');
+export const ESCORT_SERVICE_URL_PROVIDER = Symbol('ESCORT_SERVICE_URL');
+export const SERVICE_BOOKING_SERVICE_URL_PROVIDER = Symbol('SERVICE_BOOKING_SERVICE_URL');
+export const ORDER_SERVICE_URL_PROVIDER = Symbol('ORDER_SERVICE_URL');
+export const PAYMENT_SERVICE_URL_PROVIDER = Symbol('PAYMENT_SERVICE_URL');
+export const EMERGENCY_SERVICE_URL_PROVIDER = Symbol('EMERGENCY_SERVICE_URL');
+export const EVALUATION_SERVICE_URL_PROVIDER = Symbol('EVALUATION_SERVICE_URL');
+export const DATA_ANALYSIS_SERVICE_URL_PROVIDER = Symbol('DATA_ANALYSIS_SERVICE_URL');
+export const COMMON_SERVICE_URL_PROVIDER = Symbol('COMMON_SERVICE_URL');
 
 @Module({
   imports: [
@@ -42,6 +50,38 @@ export const USER_SERVICE_URL_PROVIDER = Symbol('USER_SERVICE_URL');
         }
         return url;
       },
+    },
+    {
+      provide: ESCORT_SERVICE_URL_PROVIDER,
+      useFactory: () => requireEnv('ESCORT_SERVICE_URL'),
+    },
+    {
+      provide: SERVICE_BOOKING_SERVICE_URL_PROVIDER,
+      useFactory: () => requireEnv('SERVICE_BOOKING_SERVICE_URL'),
+    },
+    {
+      provide: ORDER_SERVICE_URL_PROVIDER,
+      useFactory: () => requireEnv('ORDER_SERVICE_URL'),
+    },
+    {
+      provide: PAYMENT_SERVICE_URL_PROVIDER,
+      useFactory: () => requireEnv('PAYMENT_SERVICE_URL'),
+    },
+    {
+      provide: EMERGENCY_SERVICE_URL_PROVIDER,
+      useFactory: () => requireEnv('EMERGENCY_SERVICE_URL'),
+    },
+    {
+      provide: EVALUATION_SERVICE_URL_PROVIDER,
+      useFactory: () => requireEnv('EVALUATION_SERVICE_URL'),
+    },
+    {
+      provide: DATA_ANALYSIS_SERVICE_URL_PROVIDER,
+      useFactory: () => requireEnv('DATA_ANALYSIS_SERVICE_URL'),
+    },
+    {
+      provide: COMMON_SERVICE_URL_PROVIDER,
+      useFactory: () => requireEnv('COMMON_SERVICE_URL'),
     },
   ],
 })
