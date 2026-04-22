@@ -3,6 +3,10 @@ import { Injectable, Logger } from '@nestjs/common';
 export interface WechatSession {
   openId: string;
   unionId?: string;
+  /**
+   * 微信会话密钥，仅用于解密小程序加密数据（wx.getUserInfo / getPhoneNumber 等），
+   * **严禁持久化到数据库或返回给前端**。
+   */
   sessionKey?: string;
 }
 

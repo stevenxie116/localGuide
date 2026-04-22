@@ -1,6 +1,6 @@
 import { AllExceptionsFilter, ResponseInterceptor } from '@helpplay/exceptions';
 import { setupSwagger } from '@helpplay/swagger';
-import { ValidationPipe } from '@nestjs/common';
+import { Logger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
 
@@ -19,7 +19,8 @@ async function bootstrap(): Promise<void> {
   setupSwagger(app, { title: 'user-service API', path: 'api-docs' });
   const port = Number(process.env.USER_SERVICE_PORT ?? 3010);
   await app.listen(port, '0.0.0.0');
-  console.warn(`[user-service] listening on ${port}`);
+  const logger = new Logger('user-service');
+  logger.log(`listening on ${port}`);
 }
 
 void bootstrap();

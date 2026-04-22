@@ -10,6 +10,11 @@ export class User {
   @Prop({ type: String, required: true, unique: true, index: true })
   openId!: string;
 
+  /**
+   * 手机号密文哈希：SHA-256(APP_SALT + phoneNumber)。
+   * 由 phone-bind 流程写入，**严禁存储原始手机号明文**。
+   * unique + sparse 允许未绑定手机号的用户共存。
+   */
   @Prop({ type: String, unique: true, sparse: true, index: true })
   phoneHash?: string;
 
