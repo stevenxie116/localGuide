@@ -1,3 +1,5 @@
+# 所有可独立部署的应用（10 个后端微服务 + 2 个微信小程序 + 1 个 PC 后台）均在 apps/* 下。
+# 所有共享能力库（config/logger/exceptions/mongo/redis/swagger/auth/...）在 libs/* 下。
 packages:
   - apps/*
   - libs/*
