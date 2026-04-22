@@ -40,8 +40,14 @@ export class AppLoggerService implements NestLoggerService {
   }
 
   error(message: unknown, trace?: string, meta?: Record<string, unknown>): void {
-    const [m, e] = this.enrich(message, { ...meta, trace });
-    this.logger.error(m, e);
+    const isProd = process.env.NODE_ENV === 'production';
+    const meta2 = isProd ? { ...meta } : { ...meta, trace };
+    const [m, e] = this.enrich(message, meta2);
+    if (isProd && trace) {
+      this.logger.error(`${m}\n${trace}`, e);
+    } else {
+      this.logger.error(m, e);
+    }
   }
 
   warn(message: unknown, meta?: Record<string, unknown>): void {
