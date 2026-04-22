@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>地陪服务小程序 - 交互原型</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+        * { font-family: 'Noto Sans SC', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+        body { background: #f0f2f5; }
+
+        .phone-frame {
+            max-width: 414px;
+            margin: 0 auto;
+            background: #F7F8FA;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        .page { display: none; animation: fadeIn 0.3s ease; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .emergency-btn {
+            background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+            box-shadow: 0 4px 15px rgba(255, 75, 43, 0.4);
+        }
+
+        .primary-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .service-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .service-card:active {
+            transform: scale(0.98);
+        }
+
+        .tab-item.active { color: #667eea; }
+        .tab-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: #667eea;
+            border-radius: 3px;
+        }
+
+        .elderly-font { font-size: 18px !important; }
+        .elderly-font-lg { font-size: 22px !important; }
+        .elderly-btn { min-height: 52px; font-size: 18px; }
+
+        .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom, 20px); }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .sos-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 75, 43, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 75, 43, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 75, 43, 0); }
+        }
+
+        .category-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .rating-stars { color: #FFB800; }
+
+        .bottom-nav {
+            backdrop-filter: blur(20px);
+            background: rgba(255,255,255,0.95);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+<div class="phone-frame" id="app">
+    <!-- 状态栏 -->
+    <div class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 py-3 flex justify-between items-center">
+        <div class="font-bold text-lg" id="pageTitle">首页</div>
+        <div class="flex gap-3 text-gray-600">
+            <i class="fas fa-bell text-xl"></i>
+            <i class="fas fa-cog text-xl" onclick="navigateTo('settings')"></i>
+        </div>
+    </div>
+
+    <!-- ==================== 首页 ==================== -->
+    <div class="page active" id="page-home">
+        <!-- 搜索栏 -->
+        <div class="px-4 pt-4 pb-2">
+            <div class="bg-gray-100 rounded-full px-4 py-3 flex items-center gap-3">
+                <i class="fas fa-search text-gray-400 text-lg"></i>
+                <input type="text" placeholder="搜索服务或地陪..." class="bg-transparent flex-1 outline-none text-base">
+                <button class="primary-gradient text-white px-4 py-1.5 rounded-full text-sm font-medium">搜索</button>
+            </div>
+        </div>
+
+
+        <!-- 广告轮播图 -->
+        <div class="px-4 py-3">
+            <div class="relative rounded-2xl overflow-hidden shadow-md" style="height: 140px;">
+                <div class="carousel-container relative w-full h-full" id="adCarousel">
+                    <div class="carousel-slide absolute w-full h-full transition-opacity duration-500 opacity-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="absolute inset-0 flex items-center justify-between px-6">
+                            <div class="text-white">
+                                <p class="text-xs opacity-80 mb-1">限时特惠</p>
+                                <h3 class="text-lg font-bold mb-1">新人首单立减50元</h3>
+                                <p class="text-sm opacity-90">注册即享专属优惠</p>
+                            </div>
+                            <div class="text-white/30 text-6xl">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide absolute w-full h-full transition-opacity duration-500 opacity-0" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="absolute inset-0 flex items-center justify-between px-6">
+                            <div class="text-white">
+                                <p class="text-xs opacity-80 mb-1">春季推荐</p>
+                                <h3 class="text-lg font-bold mb-1">樱花季专属路线</h3>
+                                <p class="text-sm opacity-90">专业地陪带您赏樱</p>
+                            </div>
+                            <div class="text-white/30 text-6xl">
+                                <i class="fas fa-fan"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-slide absolute w-full h-full transition-opacity duration-500 opacity-0" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="absolute inset-0 flex items-center justify-between px-6">
+                            <div class="text-white">
+                                <p class="text-xs opacity-80 mb-1">安全保障</p>
+                                <h3 class="text-lg font-bold mb-1">全程保险护航</h3>
+                                <p class="text-sm opacity-90">让家人更放心</p>
+                            </div>
+                            <div class="text-white/30 text-6xl">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 轮播指示器 -->
+                <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex gap-2">
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-white/80 transition-all duration-300" data-index="0"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-white/40 transition-all duration-300" data-index="1"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-white/40 transition-all duration-300" data-index="2"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 服务分类 -->
+        <div class="px-4 py-4">
+            <div class="grid grid-cols-4 gap-3">
+                <div class="flex flex-col items-center" onclick="navigateTo('serviceList')">
+                    <div class="category-icon bg-blue-100 text-blue-600"><i class="fas fa-landmark"></i></div>
+                    <span class="text-xs font-medium text-gray-700">经典基础</span>
+                </div>
+                <div class="flex flex-col items-center" onclick="navigateTo('serviceList')">
+                    <div class="category-icon bg-purple-100 text-purple-600"><i class="fas fa-palette"></i></div>
+                    <span class="text-xs font-medium text-gray-700">兴趣主题</span>
+                </div>
+                <div class="flex flex-col items-center" onclick="navigateTo('serviceList')">
+                    <div class="category-icon bg-orange-100 text-orange-600"><i class="fas fa-users"></i></div>
+                    <span class="text-xs font-medium text-gray-700">客群专属</span>
+                </div>
+                <div class="flex flex-col items-center" onclick="navigateTo('emergency')">
+                    <div class="category-icon bg-red-100 text-red-600"><i class="fas fa-first-aid"></i></div>
+                    <span class="text-xs font-medium text-gray-700">应急特色</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 热门服务 -->
+        <div class="px-4 mb-4">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="font-bold text-lg text-gray-800">热门服务</h2>
+                <span class="text-sm text-purple-600 font-medium" onclick="navigateTo('serviceList')">查看全部 <i class="fas fa-chevron-right text-xs"></i></span>
+            </div>
+            <div class="space-y-3">
+                <div class="service-card bg-white rounded-2xl p-4 shadow-sm border border-gray-50" onclick="navigateTo('serviceDetail')">
+                    <div class="flex gap-3">
+                        <div class="w-24 h-24 bg-gradient-to-br from-blue-400 to-purple-500 rounded-xl flex items-center justify-center text-white text-3xl shrink-0">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-base text-gray-800">城市经典漫游</h3>
+                                <span class="text-red-500 font-bold">¥299<span class="text-xs text-gray-400 font-normal">/天</span></span>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-1 line-clamp-2">深度体验本地文化，包含3个必打卡景点...</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <span class="tag bg-blue-50 text-blue-600">经典基础</span>
+                                <span class="tag bg-gray-100 text-gray-600">4小时</span>
+                                <div class="flex items-center text-xs text-yellow-500 ml-auto">
+                                    <i class="fas fa-star"></i><span class="text-gray-600 ml-1">4.9</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card bg-white rounded-2xl p-4 shadow-sm border border-gray-50" onclick="navigateTo('serviceDetail')">
+                    <div class="flex gap-3">
+                        <div class="w-24 h-24 bg-gradient-to-br from-orange-400 to-red-500 rounded-xl flex items-center justify-center text-white text-3xl shrink-0">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-base text-gray-800">美食探店之旅</h3>
+                                <span class="text-red-500 font-bold">¥399<span class="text-xs text-gray-400 font-normal">/天</span></span>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-1 line-clamp-2">本地人带路，探寻隐藏在小巷中的地道美食...</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <span class="tag bg-purple-50 text-purple-600">兴趣主题</span>
+                                <span class="tag bg-gray-100 text-gray-600">6小时</span>
+                                <div class="flex items-center text-xs text-yellow-500 ml-auto">
+                                    <i class="fas fa-star"></i><span class="text-gray-600 ml-1">4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 推荐地陪 -->
+        <div class="px-4 mb-4">
+            <h2 class="font-bold text-lg text-gray-800 mb-3">推荐地陪</h2>
+            <div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+                <div class="bg-white rounded-xl p-3 min-w-[140px] shadow-sm border border-gray-50 text-center" onclick="navigateTo('guideDetail')">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-blue-500 rounded-full mx-auto mb-2 flex items-center justify-center text-white text-xl">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 class="font-bold text-sm">王晓明</h4>
+                    <p class="text-xs text-gray-500 mt-1">金牌地陪 · 500单</p>
+                    <div class="flex justify-center gap-1 text-yellow-500 text-xs mt-1">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3 min-w-[140px] shadow-sm border border-gray-50 text-center" onclick="navigateTo('guideDetail')">
+                    <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-red-500 rounded-full mx-auto mb-2 flex items-center justify-center text-white text-xl">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 class="font-bold text-sm">李婷婷</h4>
+                    <p class="text-xs text-gray-500 mt-1">银牌地陪 · 320单</p>
+                    <div class="flex justify-center gap-1 text-yellow-500 text-xs mt-1">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-3 min-w-[140px] shadow-sm border border-gray-50 text-center" onclick="navigateTo('guideDetail')">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full mx-auto mb-2 flex items-center justify-center text-white text-xl">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 class="font-bold text-sm">张建国</h4>
+                    <p class="text-xs text-gray-500 mt-1">银发专属 · 180单</p>
+                    <div class="flex justify-center gap-1 text-yellow-500 text-xs mt-1">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 用户评价精选 -->
+        <div class="px-4 pb-24">
+            <h2 class="font-bold text-lg text-gray-800 mb-3">用户评价</h2>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-50">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center"><i class="fas fa-user text-gray-500"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">赵先生</h4>
+                        <div class="text-yellow-500 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600">"地陪非常专业，对老年人很有耐心，行程节奏把握得很好，下次还会选择！"</p>
+            </div>
+        </div>
+
+        <!-- 应急呼叫悬浮按钮 -->
+        <div class="fixed bottom-24 right-4 z-40" style="max-width: 414px; right: calc(50% - 207px + 1rem);">
+            <button class="emergency-btn w-16 h-16 rounded-full flex flex-col items-center justify-center text-white sos-pulse" onclick="navigateTo('emergency')">
+                <i class="fas fa-phone-alt text-xl"></i>
+                <span class="text-[10px] font-bold mt-0.5">SOS</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 服务列表页 ==================== -->
+    <div class="page" id="page-serviceList">
+        <!-- 筛选栏 -->
+        <div class="bg-white border-b border-gray-100 px-4 py-3 sticky top-[57px] z-40">
+            <div class="flex gap-2 overflow-x-auto hide-scrollbar">
+                <button class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium whitespace-nowrap">全部服务</button>
+                <button class="px-4 py-2 bg-gray-100 text-gray-600 rounded-full text-sm font-medium whitespace-nowrap">经典基础型</button>
+                <button class="px-4 py-2 bg-gray-100 text-gray-600 rounded-full text-sm font-medium whitespace-nowrap">兴趣主题型</button>
+                <button class="px-4 py-2 bg-gray-100 text-gray-600 rounded-full text-sm font-medium whitespace-nowrap">客群专属</button>
+                <button class="px-4 py-2 bg-gray-100 text-gray-600 rounded-full text-sm font-medium whitespace-nowrap">应急特色</button>
+            </div>
+            <div class="flex justify-between items-center mt-3 text-sm text-gray-500">
+                <div class="flex gap-4">
+                    <span class="font-medium text-purple-700">推荐</span>
+                    <span>价格 <i class="fas fa-sort"></i></span>
+                    <span>好评率 <i class="fas fa-sort"></i></span>
+                </div>
+                <span>共 10 项服务</span>
+            </div>
+        </div>
+
+        <div class="p-4 space-y-3 pb-24">
+            <div class="service-card bg-white rounded-2xl p-4 shadow-sm border border-gray-50" onclick="navigateTo('serviceDetail')">
+                <div class="flex gap-3">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-xl flex items-center justify-center text-white text-2xl shrink-0">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-base">摄影跟拍游</h3>
+                        <p class="text-xs text-gray-500 mt-1">专业摄影师陪同，记录美好瞬间</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-red-500 font-bold">¥599<span class="text-xs text-gray-400">/次</span></span>
+                            <span class="text-xs bg-green-50 text-green-600 px-2 py-1 rounded">好评率 98%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-card bg-white rounded-2xl p-4 shadow-sm border border-gray-50" onclick="navigateTo('serviceDetail')">
+                <div class="flex gap-3">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-teal-500 rounded-xl flex items-center justify-center text-white text-2xl shrink-0">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-base">生态自然探索</h3>
+                        <p class="text-xs text-gray-500 mt-1">森林公园、湿地公园深度游</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-red-500 font-bold">¥359<span class="text-xs text-gray-400">/天</span></span>
+                            <span class="text-xs bg-green-50 text-green-600 px-2 py-1 rounded">好评率 96%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-card bg-white rounded-2xl p-4 shadow-sm border border-gray-50" onclick="navigateTo('serviceDetail')">
+                <div class="flex gap-3">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-400 to-pink-500 rounded-xl flex items-center justify-center text-white text-2xl shrink-0">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-base">亲子互动乐园</h3>
+                        <p class="text-xs text-gray-500 mt-1">适合3-12岁儿童家庭</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-red-500 font-bold">¥459<span class="text-xs text-gray-400">/天</span></span>
+                            <span class="text-xs bg-green-50 text-green-600 px-2 py-1 rounded">好评率 97%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 服务详情页 ==================== -->
+    <div class="page" id="page-serviceDetail">
+        <div class="pb-24">
+            <!-- 图文展示 -->
+            <div class="w-full h-64 bg-gradient-to-br from-indigo-400 to-purple-600 flex items-center justify-center text-white relative">
+                <div class="text-center">
+                    <i class="fas fa-city text-6xl mb-2 opacity-80"></i>
+                    <p class="text-lg font-medium">城市经典漫游</p>
+                </div>
+                <div class="absolute bottom-4 right-4 bg-black/50 px-3 py-1 rounded-full text-xs">
+                    <i class="fas fa-play-circle mr-1"></i> 视频介绍
+                </div>
+            </div>
+
+            <div class="px-4 py-4 bg-white">
+                <div class="flex justify-between items-start mb-2">
+                    <h1 class="text-xl font-bold text-gray-800">城市经典漫游</h1>
+                    <div class="text-right">
+                        <span class="text-2xl font-bold text-red-500">¥299</span>
+                        <span class="text-gray-400 text-sm">/天</span>
+                    </div>
+                </div>
+                <div class="flex gap-2 mb-3">
+                    <span class="tag bg-blue-50 text-blue-600">经典基础</span>
+                    <span class="tag bg-orange-50 text-orange-600">4小时</span>
+                    <span class="tag bg-green-50 text-green-600">可接1-4人</span>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    由资深本地地陪带领，深度游览城市经典景点。包含历史文化讲解、最佳拍照点推荐、本地特色餐饮建议。
+                    特别适合首次到访的游客，行程节奏舒适，可根据体力随时调整。
+                </p>
+            </div>
+
+            <!-- 地陪推荐 -->
+            <div class="px-4 py-4 mt-2 bg-white">
+                <h3 class="font-bold text-base mb-3">推荐地陪</h3>
+                <div class="flex gap-3 overflow-x-auto hide-scrollbar">
+                    <div class="min-w-[120px] bg-gray-50 rounded-xl p-3 text-center" onclick="navigateTo('guideDetail')">
+                        <div class="w-12 h-12 bg-blue-400 rounded-full mx-auto mb-2 flex items-center justify-center text-white">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <p class="text-sm font-bold">王晓明</p>
+                        <p class="text-xs text-gray-500">金牌认证</p>
+                    </div>
+                    <div class="min-w-[120px] bg-gray-50 rounded-xl p-3 text-center" onclick="navigateTo('guideDetail')">
+                        <div class="w-12 h-12 bg-green-400 rounded-full mx-auto mb-2 flex items-center justify-center text-white">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <p class="text-sm font-bold">陈志强</p>
+                        <p class="text-xs text-gray-500">银牌认证</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 用户评价 -->
+            <div class="px-4 py-4 mt-2 bg-white">
+                <h3 class="font-bold text-base mb-3">用户评价 (128)</h3>
+                <div class="space-y-3">
+                    <div class="border-b border-gray-100 pb-3">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm font-medium">刘女士</span>
+                            <div class="text-yellow-500 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                        <p class="text-sm text-gray-600">地陪很专业，对老人很有耐心，讲解生动有趣。</p>
+                    </div>
+                    <div class="border-b border-gray-100 pb-3">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm font-medium">张先生</span>
+                            <div class="text-yellow-500 text-xs"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                        <p class="text-sm text-gray-600">行程安排合理，避开人流高峰，体验很好。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 改期/取消规则 -->
+            <div class="px-4 py-4 mt-2 bg-white">
+                <h3 class="font-bold text-base mb-2">预订规则</h3>
+                <div class="text-sm text-gray-600 space-y-1">
+                    <p><i class="fas fa-check-circle text-green-500 mr-2"></i>提前24小时免费改期/取消</p>
+                    <p><i class="fas fa-clock text-orange-500 mr-2"></i>24小时内改期收取20%手续费</p>
+                    <p><i class="fas fa-exclamation-circle text-red-500 mr-2"></i>服务开始前2小时内不可取消</p>
+                </div>
+            </div>
+
+            <!-- 底部预订栏 -->
+            <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 safe-area-bottom" style="max-width: 414px; margin: 0 auto;">
+                <div class="flex gap-3">
+                    <button class="flex-1 elderly-btn bg-gray-100 text-gray-700 rounded-xl font-bold" onclick="navigateTo('home')">返回</button>
+                    <button class="flex-[2] elderly-btn primary-gradient text-white rounded-xl font-bold" onclick="navigateTo('booking')">立即预订</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 地陪详情页 ==================== -->
+    <div class="page" id="page-guideDetail">
+        <div class="pb-24">
+            <div class="bg-gradient-to-br from-blue-500 to-purple-600 px-4 py-8 text-white text-center">
+                <div class="w-24 h-24 bg-white/20 rounded-full mx-auto mb-3 flex items-center justify-center text-4xl backdrop-blur-sm border-2 border-white/30">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-1">王晓明</h2>
+                <p class="text-white/80 text-sm">金牌地陪 · 从业5年</p>
+                <div class="flex justify-center gap-4 mt-4 text-sm">
+                    <div class="bg-white/20 px-4 py-2 rounded-lg backdrop-blur-sm">
+                        <div class="font-bold text-lg">500+</div>
+                        <div class="text-xs text-white/70">完成订单</div>
+                    </div>
+                    <div class="bg-white/20 px-4 py-2 rounded-lg backdrop-blur-sm">
+                        <div class="font-bold text-lg">4.9</div>
+                        <div class="text-xs text-white/70">用户评分</div>
+                    </div>
+                    <div class="bg-white/20 px-4 py-2 rounded-lg backdrop-blur-sm">
+                        <div class="font-bold text-lg">98%</div>
+                        <div class="text-xs text-white/70">好评率</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-4 py-4 bg-white -mt-4 rounded-t-3xl relative z-10">
+                <h3 class="font-bold text-base mb-3">技能认证</h3>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="tag bg-blue-50 text-blue-600 border border-blue-100"><i class="fas fa-check-circle mr-1"></i>导游证</span>
+                    <span class="tag bg-green-50 text-green-600 border border-green-100"><i class="fas fa-check-circle mr-1"></i>急救证书</span>
+                    <span class="tag bg-purple-50 text-purple-600 border border-purple-100"><i class="fas fa-check-circle mr-1"></i>多语言能力</span>
+                    <span class="tag bg-orange-50 text-orange-600 border border-orange-100"><i class="fas fa-check-circle mr-1"></i>银发服务</span>
+                </div>
+
+                <h3 class="font-bold text-base mb-3">擅长服务</h3>
+                <div class="space-y-2 mb-6">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <span class="text-sm font-medium">城市经典漫游</span>
+                        <span class="text-xs text-gray-500">已完成 200+ 单</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <span class="text-sm font-medium">历史文化深度游</span>
+                        <span class="text-xs text-gray-500">已完成 150+ 单</span>
+                    </div>
+                </div>
+
+                <h3 class="font-bold text-base mb-3">可接单时间</h3>
+                <div class="grid grid-cols-7 gap-2 text-center text-sm mb-6">
+                    <div class="p-2 bg-green-50 text-green-700 rounded-lg font-medium">周一</div>
+                    <div class="p-2 bg-green-50 text-green-700 rounded-lg font-medium">周二</div>
+                    <div class="p-2 bg-green-50 text-green-700 rounded-lg font-medium">周三</div>
+                    <div class="p-2 bg-green-50 text-green-700 rounded-lg font-medium">周四</div>
+                    <div class="p-2 bg-green-50 text-green-700 rounded-lg font-medium">周五</div>
+                    <div class="p-2 bg-gray-100 text-gray-400 rounded-lg">周六</div>
+                    <div class="p-2 bg-gray-100 text-gray-400 rounded-lg">周日</div>
+                </div>
+            </div>
+
+            <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 safe-area-bottom" style="max-width: 414px; margin: 0 auto;">
+                <button class="w-full elderly-btn primary-gradient text-white rounded-xl font-bold" onclick="navigateTo('booking')">
+                    预约此地陪
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 预订确认页 ==================== -->
+    <div class="page" id="page-booking">
+        <div class="px-4 py-4 space-y-4 pb-32">
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-3">服务信息</h3>
+                <div class="flex gap-3">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-xl shrink-0">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-gray-800">城市经典漫游</p>
+                        <p class="text-sm text-gray-500">4小时 · 1-4人</p>
+                        <p class="text-sm text-gray-500">地陪：王晓明（金牌）</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-3">预约信息</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center py-2 border-b border-gray-50">
+                        <span class="text-gray-600">预约日期</span>
+                        <span class="font-medium">2026年4月25日</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-50">
+                        <span class="text-gray-600">出行人数</span>
+                        <div class="flex items-center gap-3">
+                            <button class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center" onclick="changePeople(-1)">-</button>
+                            <span class="font-medium w-4 text-center" id="peopleCount">2</span>
+                            <button class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center" onclick="changePeople(1)">+</button>
+                        </div>
+                    </div>
+                    <div class="py-2">
+                        <span class="text-gray-600 block mb-2">特殊需求</span>
+                        <textarea class="w-full bg-gray-50 rounded-xl p-3 text-sm outline-none resize-none" rows="3" placeholder="如有无障碍需求、儿童年龄等请在此说明..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-3">价格明细</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">服务费用（2人）</span>
+                        <span>¥598</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">平台服务费</span>
+                        <span>¥20</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">优惠减免</span>
+                        <span class="text-red-500">-¥50</span>
+                    </div>
+                    <div class="border-t border-gray-100 pt-2 flex justify-between font-bold text-base">
+                        <span>合计</span>
+                        <span class="text-red-500">¥568</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-3">支付方式</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-3 p-3 border border-purple-200 bg-purple-50 rounded-xl cursor-pointer">
+                        <input type="radio" name="pay" checked class="w-5 h-5 text-purple-600">
+                        <i class="fab fa-weixin text-green-500 text-xl"></i>
+                        <span class="flex-1 font-medium">微信支付</span>
+                        <i class="fas fa-check-circle text-purple-600"></i>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 safe-area-bottom" style="max-width: 414px; margin: 0 auto;">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-gray-600">应付金额</span>
+                <span class="text-2xl font-bold text-red-500">¥568</span>
+            </div>
+            <button class="w-full elderly-btn primary-gradient text-white rounded-xl font-bold" onclick="showToast('预订成功！'); setTimeout(()=>navigateTo('orders'), 800)">
+                确认支付
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 订单管理页 ==================== -->
+    <div class="page" id="page-orders">
+        <div class="sticky top-[57px] z-40 bg-white border-b border-gray-100">
+            <div class="flex overflow-x-auto hide-scrollbar">
+                <div class="tab-item active relative px-4 py-3 text-sm font-medium whitespace-nowrap cursor-pointer">全部</div>
+                <div class="tab-item relative px-4 py-3 text-sm font-medium text-gray-500 whitespace-nowrap cursor-pointer">待支付</div>
+                <div class="tab-item relative px-4 py-3 text-sm font-medium text-gray-500 whitespace-nowrap cursor-pointer">待服务</div>
+                <div class="tab-item relative px-4 py-3 text-sm font-medium text-gray-500 whitespace-nowrap cursor-pointer">服务中</div>
+                <div class="tab-item relative px-4 py-3 text-sm font-medium text-gray-500 whitespace-nowrap cursor-pointer">已完成</div>
+            </div>
+        </div>
+
+        <div class="p-4 space-y-3 pb-24">
+            <!-- 服务中订单 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-50" onclick="navigateTo('orderDetail')">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs text-gray-400">订单号：DB20260419001</span>
+                    <span class="status-badge bg-blue-50 text-blue-600">服务中</span>
+                </div>
+                <div class="flex gap-3 mb-3">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-xl shrink-0">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-sm">城市经典漫游</h3>
+                        <p class="text-xs text-gray-500 mt-1">地陪：王晓明</p>
+                        <p class="text-xs text-gray-500">2026年4月19日 09:00</p>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center pt-3 border-t border-gray-50">
+                    <span class="font-bold text-red-500">¥299</span>
+                    <button class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">查看详情</button>
+                </div>
+            </div>
+
+            <!-- 待服务订单 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-50" onclick="navigateTo('orderDetail')">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs text-gray-400">订单号：DB20260420002</span>
+                    <span class="status-badge bg-orange-50 text-orange-600">待服务</span>
+                </div>
+                <div class="flex gap-3 mb-3">
+                    <div class="w-16 h-16 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 text-xl shrink-0">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-sm">美食探店之旅</h3>
+                        <p class="text-xs text-gray-500 mt-1">地陪：李婷婷</p>
+                        <p class="text-xs text-gray-500">2026年4月22日 14:00</p>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center pt-3 border-t border-gray-50">
+                    <span class="font-bold text-red-500">¥399</span>
+                    <div class="flex gap-2">
+                        <button class="px-3 py-2 border border-gray-200 rounded-full text-sm">改期</button>
+                        <button class="px-3 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">联系地陪</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 已完成订单 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-50" onclick="navigateTo('orderDetail')">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-xs text-gray-400">订单号：DB20260415003</span>
+                    <span class="status-badge bg-gray-100 text-gray-600">已完成</span>
+                </div>
+                <div class="flex gap-3 mb-3">
+                    <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-xl shrink-0">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-sm">生态自然探索</h3>
+                        <p class="text-xs text-gray-500 mt-1">地陪：陈志强</p>
+                        <p class="text-xs text-gray-500">2026年4月15日 08:00</p>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center pt-3 border-t border-gray-50">
+                    <span class="font-bold text-red-500">¥359</span>
+                    <button class="px-4 py-2 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium" onclick="event.stopPropagation(); navigateTo('review')">
+                        <i class="fas fa-star mr-1"></i>评价
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 订单详情页 ==================== -->
+    <div class="page" id="page-orderDetail">
+        <div class="px-4 py-4 space-y-4 pb-32">
+            <!-- 状态进度 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="status-badge bg-blue-50 text-blue-600">服务中</span>
+                    <span class="text-sm text-gray-400">预计结束 13:00</span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center mb-1"><i class="fas fa-check"></i></div>
+                        <span class="text-green-600">已接单</span>
+                    </div>
+                    <div class="flex-1 h-1 bg-green-500 mx-2"></div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center mb-1"><i class="fas fa-check"></i></div>
+                        <span class="text-green-600">已到达</span>
+                    </div>
+                    <div class="flex-1 h-1 bg-green-500 mx-2"></div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center mb-1 animate-pulse"><i class="fas fa-walking"></i></div>
+                        <span class="text-blue-600 font-medium">服务中</span>
+                    </div>
+                    <div class="flex-1 h-1 bg-gray-200 mx-2"></div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center mb-1"><i class="fas fa-flag"></i></div>
+                        <span class="text-gray-400">已完成</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-3">地陪信息</h3>
+                <div class="flex items-center gap-3">
+                    <div class="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center text-white text-xl">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold">王晓明 <span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded ml-1">金牌</span></p>
+                        <p class="text-sm text-gray-500">电话：138****8888</p>
+                    </div>
+                    <button class="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-3">位置共享</h3>
+                <div class="bg-gray-100 rounded-xl h-32 flex items-center justify-center text-gray-400 mb-3">
+                    <div class="text-center">
+                        <i class="fas fa-map-marked-alt text-3xl mb-2"></i>
+                        <p class="text-sm">实时位置地图</p>
+                    </div>
+                </div>
+                <button class="w-full py-3 bg-blue-50 text-blue-600 rounded-xl text-sm font-medium">
+                    <i class="fas fa-location-arrow mr-2"></i>查看实时位置
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-3">订单信息</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between"><span class="text-gray-500">服务内容</span><span>城市经典漫游</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">服务时间</span><span>4小时</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">出行人数</span><span>2人</span></div>
+                    <div class="flex justify-between"><span class="text-gray-500">订单金额</span><span class="font-bold text-red-500">¥299</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 safe-area-bottom" style="max-width: 414px; margin: 0 auto;">
+            <div class="flex gap-3">
+                <button class="flex-1 py-3 border border-red-200 text-red-500 rounded-xl font-medium text-sm">申请退款</button>
+                <button class="flex-1 py-3 border border-gray-200 text-gray-700 rounded-xl font-medium text-sm" onclick="navigateTo('review')">评价服务</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 应急服务页 ==================== -->
+    <div class="page" id="page-emergency">
+        <div class="px-4 py-6 pb-24">
+            <!-- SOS大按钮 -->
+            <div class="text-center mb-8">
+                <button class="w-40 h-40 rounded-full emergency-btn text-white flex flex-col items-center justify-center mx-auto sos-pulse mb-4" onclick="showToast('正在接通紧急联系人...')">
+                    <i class="fas fa-phone-alt text-4xl mb-2"></i>
+                    <span class="text-xl font-bold">紧急呼叫</span>
+                </button>
+                <p class="text-gray-500 text-sm">点击立即联系平台应急中心与紧急联系人</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm mb-4">
+                <h3 class="font-bold text-base mb-3">应急服务类型</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="p-4 bg-red-50 border-2 border-red-100 rounded-xl text-center" onclick="this.classList.toggle('border-red-500'); this.classList.toggle('bg-red-100')">
+                        <i class="fas fa-medkit text-red-500 text-2xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-700">医疗急救</p>
+                    </button>
+                    <button class="p-4 bg-orange-50 border-2 border-orange-100 rounded-xl text-center" onclick="this.classList.toggle('border-orange-500'); this.classList.toggle('bg-orange-100')">
+                        <i class="fas fa-exclamation-triangle text-orange-500 text-2xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-700">安全求助</p>
+                    </button>
+                    <button class="p-4 bg-blue-50 border-2 border-blue-100 rounded-xl text-center" onclick="this.classList.toggle('border-blue-500'); this.classList.toggle('bg-blue-100')">
+                        <i class="fas fa-car-crash text-blue-500 text-2xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-700">交通事故</p>
+                    </button>
+                    <button class="p-4 bg-purple-50 border-2 border-purple-100 rounded-xl text-center" onclick="this.classList.toggle('border-purple-500'); this.classList.toggle('bg-purple-100')">
+                        <i class="fas fa-question-circle text-purple-500 text-2xl mb-2"></i>
+                        <p class="text-sm font-medium text-gray-700">其他情况</p>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm mb-4">
+                <h3 class="font-bold text-base mb-3">紧急联系人</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600"><i class="fas fa-user"></i></div>
+                            <div>
+                                <p class="font-medium text-sm">儿子</p>
+                                <p class="text-xs text-gray-500">138****1234</p>
+                            </div>
+                        </div>
+                        <button class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center"><i class="fas fa-phone text-xs"></i></button>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center text-pink-600"><i class="fas fa-user"></i></div>
+                            <div>
+                                <p class="font-medium text-sm">女儿</p>
+                                <p class="text-xs text-gray-500">139****5678</p>
+                            </div>
+                        </div>
+                        <button class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center"><i class="fas fa-phone text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-3">事件描述</h3>
+                <textarea class="w-full bg-gray-50 rounded-xl p-3 text-sm outline-none resize-none" rows="4" placeholder="请简要描述当前情况..."></textarea>
+                <button class="w-full mt-3 py-3 bg-red-500 text-white rounded-xl font-bold" onclick="showToast('应急反馈已提交')">提交应急需求</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 个人中心页 ==================== -->
+    <div class="page" id="page-profile">
+        <div class="pb-24">
+            <!-- 头部信息 -->
+            <div class="bg-gradient-to-br from-purple-500 to-blue-600 px-4 py-8 text-white">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center text-3xl backdrop-blur-sm border-2 border-white/30">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-xl font-bold">张建国</h2>
+                        <p class="text-white/80 text-sm">VIP会员 · 等级3</p>
+                    </div>
+                    <button class="px-4 py-2 bg-white/20 rounded-full text-sm backdrop-blur-sm">编辑资料</button>
+                </div>
+                <div class="flex justify-around text-center">
+                    <div>
+                        <div class="text-2xl font-bold">12</div>
+                        <div class="text-xs text-white/70">完成订单</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold">3</div>
+                        <div class="text-xs text-white/70">收藏</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold">8</div>
+                        <div class="text-xs text-white/70">评价</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 功能入口 -->
+            <div class="px-4 -mt-4">
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <div class="p-4 border-b border-gray-50 flex items-center justify-between" onclick="navigateTo('orders')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600"><i class="fas fa-clipboard-list"></i></div>
+                            <span class="font-medium">我的订单</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="p-4 border-b border-gray-50 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center text-red-600"><i class="fas fa-heart"></i></div>
+                            <span class="font-medium">我的收藏</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="p-4 border-b border-gray-50 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-xl flex items-center justify-center text-yellow-600"><i class="fas fa-star"></i></div>
+                            <span class="font-medium">评价记录</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-green-600"><i class="fas fa-users"></i></div>
+                            <span class="font-medium">紧急联系人</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden mt-4">
+                    <div class="p-4 border-b border-gray-50 flex items-center justify-between" onclick="navigateTo('settings')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center text-gray-600"><i class="fas fa-cog"></i></div>
+                            <span class="font-medium">设置</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="p-4 border-b border-gray-50 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600"><i class="fas fa-comment-dots"></i></div>
+                            <span class="font-medium">投诉反馈</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600"><i class="fas fa-headset"></i></div>
+                            <span class="font-medium">帮助中心</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 设置页 ==================== -->
+    <div class="page" id="page-settings">
+        <div class="px-4 py-4 space-y-4 pb-24">
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-4">字体大小</h3>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm">小</span>
+                    <input type="range" min="14" max="22" value="16" class="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" oninput="document.documentElement.style.fontSize = this.value + 'px'">
+                    <span class="text-xl">大</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">当前字体：<span id="fontSizeVal">16</span>px（拖动调节）</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-4">权限管理</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-medium">位置权限</p>
+                            <p class="text-xs text-gray-500">用于实时位置共享、地陪匹配</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                        </label>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-medium">通知权限</p>
+                            <p class="text-xs text-gray-500">接收订单状态、应急提醒</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <h3 class="font-bold text-base mb-4">消息通知</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm">订单状态通知</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                        </label>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm">活动推广</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="w-full py-4 bg-red-50 text-red-500 rounded-2xl font-bold mt-4">退出登录</button>
+        </div>
+    </div>
+
+    <!-- ==================== 评价提交页 ==================== -->
+    <div class="page" id="page-review">
+        <div class="px-4 py-4 pb-24">
+            <div class="bg-white rounded-2xl p-4 shadow-sm mb-4">
+                <h3 class="font-bold text-base mb-4 text-center">服务评价</h3>
+                <div class="text-center mb-6">
+                    <p class="text-sm text-gray-500 mb-3">城市经典漫游 - 王晓明</p>
+                    <div class="flex justify-center gap-2 text-3xl text-gray-300" id="starRating">
+                        <i class="fas fa-star cursor-pointer hover:text-yellow-400 transition" onclick="setRating(1)"></i>
+                        <i class="fas fa-star cursor-pointer hover:text-yellow-400 transition" onclick="setRating(2)"></i>
+                        <i class="fas fa-star cursor-pointer hover:text-yellow-400 transition" onclick="setRating(3)"></i>
+                        <i class="fas fa-star cursor-pointer hover:text-yellow-400 transition" onclick="setRating(4)"></i>
+                        <i class="fas fa-star cursor-pointer hover:text-yellow-400 transition" onclick="setRating(5)"></i>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2" id="ratingText">点击星星评分</p>
+                </div>
+
+                <div class="mb-4">
+                    <p class="text-sm font-medium mb-2">评价标签</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag bg-gray-100 text-gray-600 cursor-pointer" onclick="this.classList.toggle('bg-purple-100'); this.classList.toggle('text-purple-700')">服务态度好</span>
+                        <span class="tag bg-gray-100 text-gray-600 cursor-pointer" onclick="this.classList.toggle('bg-purple-100'); this.classList.toggle('text-purple-700')">专业讲解</span>
+                        <span class="tag bg-gray-100 text-gray-600 cursor-pointer" onclick="this.classList.toggle('bg-purple-100'); this.classList.toggle('text-purple-700')">行程安排合理</span>
+                        <span class="tag bg-gray-100 text-gray-600 cursor-pointer" onclick="this.classList.toggle('bg-purple-100'); this.classList.toggle('text-purple-700')">对老人有耐心</span>
+                    </div>
+                </div>
+
+                <textarea class="w-full bg-gray-50 rounded-xl p-3 text-sm outline-none resize-none mb-4" rows="4" placeholder="请分享您的服务体验..."></textarea>
+
+                <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 text-center text-gray-400">
+                    <i class="fas fa-camera text-2xl mb-2"></i>
+                    <p class="text-sm">添加照片</p>
+                </div>
+            </div>
+
+            <button class="w-full elderly-btn primary-gradient text-white rounded-xl font-bold" onclick="showToast('评价提交成功！'); setTimeout(()=>navigateTo('orders'), 800)">
+                提交评价
+            </button>
+        </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="fixed bottom-0 left-0 right-0 bottom-nav border-t border-gray-200 safe-area-bottom z-50" style="max-width: 414px; margin: 0 auto;">
+        <div class="flex justify-around items-center py-2">
+            <button class="flex flex-col items-center gap-1 p-2 text-purple-600" onclick="navigateTo('home')" data-tab="home">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-[10px] font-medium">首页</span>
+            </button>
+            <button class="flex flex-col items-center gap-1 p-2 text-gray-400" onclick="navigateTo('serviceList')" data-tab="serviceList">
+                <i class="fas fa-th-large text-xl"></i>
+                <span class="text-[10px] font-medium">服务</span>
+            </button>
+            <button class="flex flex-col items-center gap-1 p-2 text-gray-400" onclick="navigateTo('orders')" data-tab="orders">
+                <i class="fas fa-clipboard-list text-xl"></i>
+                <span class="text-[10px] font-medium">订单</span>
+            </button>
+            <button class="flex flex-col items-center gap-1 p-2 text-gray-400" onclick="navigateTo('profile')" data-tab="profile">
+                <i class="fas fa-user text-xl"></i>
+                <span class="text-[10px] font-medium">我的</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-6 py-3 rounded-full text-sm font-medium opacity-0 transition-opacity duration-300 pointer-events-none z-[60]"></div>
+</div>
+
+<script>
+    const pages = ['home', 'serviceList', 'serviceDetail', 'guideDetail', 'booking', 'orders', 'orderDetail', 'emergency', 'profile', 'settings', 'review'];
+    const titles = {
+        home: '首页',
+        serviceList: '服务列表',
+        serviceDetail: '服务详情',
+        guideDetail: '地陪详情',
+        booking: '确认预订',
+        orders: '我的订单',
+        orderDetail: '订单详情',
+        emergency: '应急服务',
+        profile: '个人中心',
+        settings: '设置',
+        review: '评价服务'
+    };
+
+    function navigateTo(pageName) {
+        pages.forEach(p => {
+            document.getElementById('page-' + p).classList.remove('active');
+        });
+        document.getElementById('page-' + pageName).classList.add('active');
+        document.getElementById('pageTitle').textContent = titles[pageName] || '地陪服务';
+        window.scrollTo(0, 0);
+
+        // Update bottom nav
+        document.querySelectorAll('[data-tab]').forEach(tab => {
+            tab.classList.remove('text-purple-600');
+            tab.classList.add('text-gray-400');
+        });
+        const activeTab = document.querySelector(`[data-tab="${pageName}"]`);
+        if (activeTab) {
+            activeTab.classList.remove('text-gray-400');
+            activeTab.classList.add('text-purple-600');
+        }
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0');
+        setTimeout(() => toast.classList.add('opacity-0'), 2000);
+    }
+
+    function changePeople(delta) {
+        const el = document.getElementById('peopleCount');
+        let val = parseInt(el.textContent) + delta;
+        if (val < 1) val = 1;
+        if (val > 10) val = 10;
+        el.textContent = val;
+    }
+
+    function setRating(n) {
+        const stars = document.querySelectorAll('#starRating i');
+        const texts = ['非常不满意', '不满意', '一般', '满意', '非常满意'];
+        stars.forEach((star, i) => {
+            if (i < n) {
+                star.classList.remove('text-gray-300');
+                star.classList.add('text-yellow-400');
+            } else {
+                star.classList.add('text-gray-300');
+                star.classList.remove('text-yellow-400');
+            }
+        });
+        document.getElementById('ratingText').textContent = texts[n-1];
+    }
+
+    // Tab切换模拟
+    document.querySelectorAll('.tab-item').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // 广告轮播图逻辑
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const totalSlides = slides.length;
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.style.opacity = i === index ? '1' : '0';
+        });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('bg-white/80', i === index);
+            dot.classList.toggle('bg-white/40', i !== index);
+            dot.classList.toggle('w-4', i === index);
+            dot.classList.toggle('w-2', i !== index);
+        });
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        showSlide(currentSlide);
+    }
+
+    // 自动轮播，每4秒切换一次
+    setInterval(nextSlide, 4000);
+
+    // 点击指示器切换
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            currentSlide = index;
+            showSlide(currentSlide);
+        });
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+# helpplay — 地陪服务平台
+
+> 面向 C 端游客的标准化地陪服务平台，覆盖 10 项细分服务（全景路线、傍晚微醺、兴趣搭子、文化沉浸、城市摄影、亲子研学、银发陪伴、商务差旅、应急协助、夜间护送），打造"安心、专业、贴心"的地陪服务品牌。
+
+- **项目阶段**：脚手架期（2026-04-22 启动）
+- **目标规模**：初期 1w+ DAU，终局 10w+ DAU
+- **作者**：星野
+
+---
+
+## 🚦 在开始之前必读
+
+- 📘 **开发规范**：[CLAUDE.md](CLAUDE.md) — 技术栈、代码规范、开发流程、Git 规范
+- 🏗️ **脚手架设计**：[docs/superpowers/specs/2026-04-22-scaffold-design.md](docs/superpowers/specs/2026-04-22-scaffold-design.md)
+- 📑 **业务需求**：[docs/requirements/地陪服务平台项目需求.docx](docs/requirements/地陪服务平台项目需求.docx)
+- 🎨 **原型参考（仅信息架构，不含视觉）**：[docs/prototype/原型参考.html](docs/prototype/原型参考.html)
+
+## 🧩 技术栈速览
+
+| 层 | 技术 |
+|---|---|
+| 后端 | Node.js 20+ / TypeScript 5 / NestJS 10 + Fastify |
+| 数据 | MongoDB 7 / Redis 7 / RabbitMQ 3 / 腾讯云 COS |
+| 小程序 | 微信原生（WXML/WXSS/TS）+ TDesign MiniProgram |
+| PC 后台 | Vue 3 + Vite + Element Plus + Pinia |
+| 基础设施 | Docker Compose / Nginx / GitHub Actions |
+| 监控 | Prometheus / Grafana / Jaeger / Loki |
+
+## 📂 目录结构
+
+```
+helpplay/
+├── apps/                 # 可独立部署应用（10+ 微服务 + 3 前端）
+├── libs/                 # 后端共享能力库
+├── miniprogram-shared/   # 两个小程序共享代码
+├── docker/               # 开发 / 生产编排
+├── scripts/              # 运维 / 压测 / 种子数据
+├── docs/                 # 设计文档 / 需求 / 原型 / OpenAPI
+├── nginx/                # 生产反代配置
+├── k8s/                  # k8s 模板（预留）
+├── .github/workflows/    # CI 流水线
+├── CLAUDE.md             # 开发规范（必读）
+└── README.md
+```
+
+## 🛠️ 本地开发（脚手架期完成后可用）
+
+```bash
+# 1. 安装依赖
+pnpm install
+
+# 2. 启动基础设施（Mongo + Redis + RabbitMQ + 管理 UI）
+pnpm dev:infra
+
+# 3. 启动监控栈（可选）
+pnpm dev:observability
+
+# 4. 启动所有后端微服务
+pnpm dev:all
+
+# 5. 启动 PC 后台
+pnpm --filter admin-web dev
+
+# 6. 小程序
+# 用微信开发者工具打开 apps/miniprogram-user
+```
+
+## 🌐 主要访问入口（开发环境）
+
+| 入口 | 地址 |
+|---|---|
+| API 网关 | http://localhost:3000 |
+| Swagger 聚合 | http://localhost:3000/docs |
+| Grafana | http://localhost:3100 |
+| Jaeger | http://localhost:16686 |
+| RabbitMQ 管理 | http://localhost:15672 |
+| Mongo Express | http://localhost:8081 |
+
+完整端口清单见设计文档 [附录 A](docs/superpowers/specs/2026-04-22-scaffold-design.md#附录-a端口规划开发)。
+
+## 📆 迭代路线图
+
+| 阶段 | 目标 | 状态 |
+|---|---|---|
+| **M1** 脚手架期 | 代码骨架 + 基础设施 + CI + 规范 | 🟡 进行中 |
+| **M2** UI/UX 专项 | 品牌 → 设计 token → 高保真 | ⚪ 待启动 |
+| **M3** MVP 业务 | 用户 / 服务 / 订单 / 支付闭环 | ⚪ 待启动 |
+| **M4** 完整功能 | 地陪 / 应急 / 评价 / 位置共享 | ⚪ 待启动 |
+| **M5** 运营后台 | PC 后台完整功能 + 数据统计 | ⚪ 待启动 |
+| **M6** 压测 + 上线 | 压测调优 + 灰度发布 | ⚪ 待启动 |
+
+## 🔐 贡献规范
+
+请在提交任何代码前阅读 [CLAUDE.md](CLAUDE.md)，尤其注意：
+
+- ✅ Conventional Commits 提交格式
+- ✅ TDD 优先（覆盖率 ≥ 80%）
+- ✅ 所有接口同步补 Swagger
+- ✅ 涉及 Redis / MQ / 分布式默认检查并发 / 幂等 / 锁 / 限流
+- ❌ **Commit 禁止追加** `Co-Authored-By / AI 署名`
+- ❌ **禁止**直接 push `main` / `--no-verify` 跳过钩子
+
+## 📜 License
+
+私有项目，未经授权不得传播。
