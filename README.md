@@ -65,6 +65,45 @@ pnpm --filter admin-web dev
 # 用微信开发者工具打开 apps/miniprogram-user
 ```
 
+## 🧪 Plan A 端到端验证
+
+脚手架 Plan A 完成后，按下列步骤可端到端跑通 wx.login → JWT → /me：
+
+```bash
+# 1. 起基础设施
+pnpm dev:infra
+
+# 2. 启动 user-service 和 gateway（两个终端）
+pnpm --filter @helpplay/user-service start:dev
+pnpm --filter @helpplay/gateway start:dev
+
+# 3. 登录（mock code2session）
+curl -X POST http://localhost:3000/auth/login/wechat \
+  -H 'Content-Type: application/json' \
+  -d '{"code":"testcode"}'
+
+# 4. 拿返回的 accessToken 访问 /me
+curl http://localhost:3000/api/user-service/users/me \
+  -H "Authorization: Bearer <accessToken>"
+```
+
+期望返回统一响应格式 `{ code: 0, data: {...}, requestId: '...' }`。
+
+### Plan A 验收清单
+
+- [x] `pnpm install` 一次通过
+- [ ] `pnpm dev:infra` 4 个容器 healthy（待 Docker 可用后验证）
+- [x] `pnpm lint` / `pnpm typecheck` / `pnpm test` 全绿
+- [ ] user-service 和 gateway 本地可启动，`/health` 返回 200（待 Docker 可用后验证）
+- [ ] `POST /auth/login/wechat` 返回 accessToken（待 Docker 可用后验证）
+- [ ] 带 token 访问 `GET /api/user-service/users/me` 返回统一响应（待 Docker 可用后验证）
+- [ ] 不带 token 访问返回 401 + 错误码 `COMMON.UNAUTHORIZED`（待 Docker 可用后验证）
+- [ ] 访问 `http://localhost:3010/api-docs` 和 `http://localhost:3000/api-docs` 有 Swagger UI（待 Docker 可用后验证）
+- [x] Husky pre-commit / commit-msg 钩子生效（尝试提交非 Conventional Commits 格式会被拒）
+- [x] GitHub Actions workflow 文件语法正确（`.github/workflows/ci.yml` 已创建）
+
+---
+
 ## 🌐 主要访问入口（开发环境）
 
 | 入口 | 地址 |
