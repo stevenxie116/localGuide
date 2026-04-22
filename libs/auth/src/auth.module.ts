@@ -1,6 +1,10 @@
 import { DynamicModule, Global, Module } from '@nestjs/common';
 
-import { HeaderUserGuard } from './header-user.guard';
+import {
+  DownstreamAuthOptions,
+  DOWNSTREAM_AUTH_OPTIONS,
+  HeaderUserGuard,
+} from './header-user.guard';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { AppJwtService, JWT_OPTIONS, JwtOptions } from './jwt.service';
 import { RolesGuard } from './roles.guard';
@@ -21,10 +25,14 @@ export class AuthModule {
     };
   }
 
-  static forDownstream(): DynamicModule {
+  static forDownstream(options: DownstreamAuthOptions): DynamicModule {
     return {
       module: AuthModule,
-      providers: [HeaderUserGuard, RolesGuard],
+      providers: [
+        { provide: DOWNSTREAM_AUTH_OPTIONS, useValue: options },
+        HeaderUserGuard,
+        RolesGuard,
+      ],
       exports: [HeaderUserGuard, RolesGuard],
     };
   }
