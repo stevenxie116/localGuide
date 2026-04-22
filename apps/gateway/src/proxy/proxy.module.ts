@@ -43,13 +43,7 @@ export const COMMON_SERVICE_URL_PROVIDER = Symbol('COMMON_SERVICE_URL');
     },
     {
       provide: USER_SERVICE_URL_PROVIDER,
-      useFactory: () => {
-        const url = process.env.USER_SERVICE_URL;
-        if (!url || url.trim().length === 0) {
-          throw new Error('[gateway] 环境变量 USER_SERVICE_URL 未设置');
-        }
-        return url;
-      },
+      useFactory: () => requireEnv('USER_SERVICE_URL'),
     },
     {
       provide: ESCORT_SERVICE_URL_PROVIDER,
