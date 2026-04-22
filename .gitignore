@@ -72,6 +72,10 @@ apps/admin-web/dist-ssr/
 # === 后端 NestJS ===
 apps/**/dist/
 apps/**/.turbo/
+libs/**/dist/
+libs/*/src/*.js
+libs/*/src/*.js.map
+libs/*/src/*.d.ts
 
 # === 监控数据 ===
 docker/observability/data/

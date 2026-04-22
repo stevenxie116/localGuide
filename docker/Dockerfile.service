@@ -20,7 +20,10 @@ COPY apps/${APP_NAME} ./apps/${APP_NAME}
 # 装依赖（frozen-lockfile 保证可重现构建）
 RUN pnpm install --frozen-lockfile --filter "@helpplay/${APP_NAME}..."
 
-# 构建
+# 先构建所有 libs（生成各 lib 的 dist/）
+RUN pnpm --filter './libs/*' run build
+
+# 构建目标 app
 RUN pnpm --filter "@helpplay/${APP_NAME}" build
 
 # ==================== runtime stage ====================
