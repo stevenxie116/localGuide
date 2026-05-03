@@ -1,0 +1,22 @@
+.status-scroll {
+  margin-top: 20rpx;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  gap: 12rpx;
+}
+
+.chip {
+  padding: 14rpx 22rpx;
+  border-radius: 999rpx;
+  background: #f0f2f5;
+  color: #8592a6;
+  font-size: 26rpx;
+}
+
+.chip.active {
+  background: #0086f6;
+  color: #ffffff;
+}

@@ -1,0 +1,3 @@
+.msg-title {
+  margin: 14rpx 0 8rpx;
+}

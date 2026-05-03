@@ -1,0 +1,37 @@
+.score-row {
+  display: flex;
+  gap: 16rpx;
+  margin: 28rpx 0;
+}
+
+.score {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #f0f2f5;
+  color: #8592a6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.score.active {
+  background: #0086f6;
+  color: #ffffff;
+}
+
+.review-text {
+  margin-top: 24rpx;
+}
+
+.photo-box {
+  margin-top: 20rpx;
+  height: 150rpx;
+  border: 2rpx dashed #c8d0d8;
+  border-radius: 14rpx;
+  color: #8592a6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

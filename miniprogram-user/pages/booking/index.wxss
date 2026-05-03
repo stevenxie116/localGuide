@@ -1,0 +1,45 @@
+.booking-price {
+  margin-top: 16rpx;
+  font-size: 40rpx;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.label {
+  margin-bottom: 12rpx;
+  font-weight: 700;
+}
+
+.people {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.counter {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 10rpx;
+  background: #e6f2ff;
+  color: #0086f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38rpx;
+}
+
+.people-num {
+  min-width: 80rpx;
+  text-align: center;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.rule {
+  margin-top: 12rpx;
+  line-height: 1.7;
+}

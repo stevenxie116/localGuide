@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="card">
+    <view class="title">订单列表</view>
+    <view class="muted tiny">按待支付、待接单、待服务、服务中、已完成、已取消、退款中分类展示。</view>
+    <scroll-view scroll-x class="status-scroll">
+      <view class="chips">
+        <text wx:for="{{statuses}}" wx:key="*this" class="chip {{active === item ? 'active' : ''}}" data-status="{{item}}" bindtap="chooseStatus">{{item}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section list-gap">
+    <view class="card" wx:for="{{filtered}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="between">
+        <view>
+          <view class="h2">{{item.serviceName}}</view>
+          <view class="muted tiny">{{item.guideName}} · {{item.time}}</view>
+        </view>
+        <text class="tag {{item.status === '服务中' ? 'danger' : 'gray'}}">{{item.status}}</text>
+      </view>
+      <view class="divider"></view>
+      <view class="between">
+        <view class="muted tiny">支付金额 ¥{{item.amount}} · 超时计费 ¥{{item.overtime}}</view>
+        <view class="price">查看</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="button secondary section" bindtap="goReview">服务评价 / 投诉反馈</view>
+</view>

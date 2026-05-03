@@ -1,0 +1,48 @@
+:root {
+  /* ── 主色 ── */
+  --hp-primary: #0f4c81;
+  --hp-primary-hover: #1a5f99;
+  --hp-primary-light: rgba(15, 76, 129, 0.08);
+  --hp-accent: #e8a020;
+  --hp-accent-light: rgba(232, 160, 32, 0.15);
+  --hp-success: #1a7a4a;
+  --hp-success-bg: #d4f0e2;
+  --hp-warning: #e8a020;
+  --hp-warning-bg: #fbf0d9;
+  --hp-error: #c23b2a;
+  --hp-error-bg: #fdecea;
+  --hp-info-bg: #eaf2fb;
+
+  /* ── 背景 ── */
+  --hp-bg: #f4f6f9;
+  --hp-card-bg: #ffffff;
+
+  /* ── 边框 ── */
+  --hp-border: #e8ecf2;
+
+  /* ── 侧边栏 ── */
+  --hp-sidebar-bg: #0a3560;
+  --hp-sidebar-text: rgba(255, 255, 255, 0.6);
+  --hp-sidebar-text-hover: rgba(255, 255, 255, 0.9);
+  --hp-sidebar-active-bg: rgba(232, 160, 32, 0.15);
+  --hp-sidebar-active-color: #e8a020;
+
+  /* ── 文字 ── */
+  --hp-text-primary: #1e2533;
+  --hp-text-secondary: #4a5568;
+  --hp-text-tertiary: #8a96aa;
+
+  /* ── 圆角 ── */
+  --hp-radius: 8px;
+  --hp-radius-lg: 12px;
+  --hp-radius-sm: 6px;
+
+  /* ── 动画 ── */
+  --hp-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --hp-duration: 300ms;
+  --hp-duration-fast: 200ms;
+
+  /* ── 头部高度 ── */
+  --hp-header-height: 54px;
+  --hp-sidebar-width: 220px;
+}

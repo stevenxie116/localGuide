@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/services/index",
+    "pages/service-detail/index",
+    "pages/guide-detail/index",
+    "pages/booking/index",
+    "pages/orders/index",
+    "pages/order-detail/index",
+    "pages/emergency/index",
+    "pages/messages/index",
+    "pages/profile/index",
+    "pages/settings/index",
+    "pages/review/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "安心地陪",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f7f9",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8a9099",
+    "selectedColor": "#176b5b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/services/index",
+        "text": "服务"
+      },
+      {
+        "pagePath": "pages/orders/index",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

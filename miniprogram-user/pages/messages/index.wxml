@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="card">
+    <view class="title">消息通知</view>
+    <view class="muted tiny">接收订单状态通知、服务提醒、应急响应反馈、活动推广。</view>
+  </view>
+  <view class="section list-gap">
+    <view class="card" wx:for="{{notifications}}" wx:key="id">
+      <text class="tag">{{item.type}}</text>
+      <view class="h2 msg-title">{{item.title}}</view>
+      <view class="muted">{{item.desc}}</view>
+    </view>
+  </view>
+</view>

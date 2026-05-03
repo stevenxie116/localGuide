@@ -1,0 +1,32 @@
+.filter-input {
+  margin-top: 22rpx;
+}
+
+.chip-scroll {
+  margin-top: 18rpx;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  gap: 14rpx;
+}
+
+.chip {
+  display: inline-flex;
+  padding: 14rpx 22rpx;
+  border-radius: 999rpx;
+  background: #f0f2f5;
+  color: #8592a6;
+  font-size: 26rpx;
+}
+
+.chip.active {
+  background: #0086f6;
+  color: #ffffff;
+}
+
+.desc {
+  margin: 16rpx 0;
+  line-height: 1.6;
+}

@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="card">
+    <view class="title">服务评价</view>
+    <view class="muted tiny">服务完成后，对地陪服务态度、专业水平、服务质量评分。</view>
+    <view class="score-row">
+      <text wx:for="{{scores}}" wx:key="value" class="score {{item.active ? 'active' : ''}}" data-score="{{item.value}}" bindtap="chooseScore">{{item.value}}</text>
+    </view>
+    <view>
+      <text wx:for="{{tags}}" wx:key="name" class="tag {{item.active ? '' : 'gray'}}" data-tag="{{item.name}}" bindtap="toggleTag">{{item.name}}</text>
+    </view>
+    <textarea class="textarea review-text" placeholder="提交文字评价，可补充现场照片说明" />
+    <view class="photo-box">添加现场照片</view>
+  </view>
+
+  <view class="card section">
+    <view class="title">投诉反馈</view>
+    <view class="muted tiny">提交服务投诉、建议，查看投诉处理进度与结果。</view>
+    <textarea class="textarea review-text" placeholder="填写投诉原因、建议或需要平台跟进的事项" bindinput="onComplaint" />
+  </view>
+
+  <view class="button section" bindtap="submitReview">提交评价与反馈</view>
+</view>

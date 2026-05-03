@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="card">
+    <view class="title">用户注册/登录</view>
+    <view class="grid-2 login-actions">
+      <view class="button">微信授权快捷登录</view>
+      <view class="button secondary">手机验证码登录</view>
+    </view>
+    <view class="tag warn">实名认证：绑定身份证信息</view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">个人信息管理</view>
+    <input class="input field" value="{{user.realName}}" placeholder="姓名" />
+    <input class="input field" value="{{user.phone}}" placeholder="联系方式" />
+    <view class="muted tiny">可绑定1-2名紧急联系人，适配应急、夜间护送场景。</view>
+    <view class="button section" bindtap="saveProfile">保存资料</view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">字体大小</view>
+    <slider min="14" max="22" value="{{fontSize}}" show-value bindchange="changeFontSize" />
+    <view class="muted tiny">当前字号 {{fontSize}}px，适配银发用户。</view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">权限管理</view>
+    <view class="between permission-row">
+      <view>
+        <view>位置权限</view>
+        <view class="muted tiny">用于实时位置共享、地陪匹配。</view>
+      </view>
+      <switch checked="{{locationPermission}}" bindchange="toggleLocation" />
+    </view>
+    <view class="between permission-row">
+      <view>
+        <view>通知权限</view>
+        <view class="muted tiny">用于订单状态通知、服务提醒、应急响应反馈。</view>
+      </view>
+      <switch checked="{{notificationPermission}}" bindchange="toggleNotification" />
+    </view>
+    <view class="tag gray">查看权限使用说明</view>
+  </view>
+</view>

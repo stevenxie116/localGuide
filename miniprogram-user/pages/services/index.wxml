@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="card">
+    <view class="title">筛选与搜索</view>
+    <view class="muted tiny">按服务类型、时长、价格、地陪等级、适配客群筛选。</view>
+    <input class="input filter-input" placeholder="关键词搜索服务/地陪" bindinput="onKeyword" />
+    <scroll-view scroll-x class="chip-scroll">
+      <view class="chips">
+        <text wx:for="{{categories}}" wx:key="id" class="chip {{activeCategory === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="chooseCategory">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section list-gap">
+    <view class="card" wx:for="{{filtered}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="between">
+        <view>
+          <view class="h2">{{item.name}}</view>
+          <view class="muted tiny">{{item.category}} · {{item.level}} · {{item.crowd}}</view>
+        </view>
+        <view class="price">¥{{item.price}}</view>
+      </view>
+      <view class="muted desc">{{item.desc}}</view>
+      <view class="between">
+        <view>
+          <text class="tag gray">{{item.duration}}</text>
+          <text class="tag warn">{{item.media}}</text>
+        </view>
+        <text class="tiny muted">{{item.rating}}分 · {{item.orders}}单</text>
+      </view>
+    </view>
+  </view>
+</view>

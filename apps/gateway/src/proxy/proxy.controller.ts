@@ -4,6 +4,7 @@ import { ApiExcludeController } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
+import { ProxyService } from './proxy.service';
 import {
   COMMON_SERVICE_URL_PROVIDER,
   DATA_ANALYSIS_SERVICE_URL_PROVIDER,
@@ -15,8 +16,7 @@ import {
   PAYMENT_SERVICE_URL_PROVIDER,
   SERVICE_BOOKING_SERVICE_URL_PROVIDER,
   USER_SERVICE_URL_PROVIDER,
-} from './proxy.module';
-import { ProxyService } from './proxy.service';
+} from './proxy.tokens';
 
 type FastifyRequestWithUser = FastifyRequest & { user?: AuthUser };
 

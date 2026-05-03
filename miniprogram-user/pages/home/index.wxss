@@ -1,0 +1,176 @@
+/* 顶部蓝色区域 */
+.header-blue {
+  margin: -28rpx -28rpx 0;
+  padding: 28rpx 28rpx 40rpx;
+  background: linear-gradient(135deg, #0077e6 0%, #0086f6 50%, #4daaff 100%);
+  border-radius: 0 0 24rpx 24rpx;
+}
+
+/* 顶部栏 */
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 4rpx 20rpx;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.loc-icon {
+  font-size: 28rpx;
+}
+
+.loc-text {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.loc-arrow {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.75);
+  margin-left: 4rpx;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+}
+
+.h-action-icon {
+  font-size: 40rpx;
+}
+
+/* 搜索框 */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  color: #8592a6;
+}
+
+.search-placeholder {
+  font-size: 28rpx;
+  color: #8592a6;
+}
+
+/* 功能导航 */
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14rpx;
+  margin-bottom: 28rpx;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  padding: 24rpx 0;
+  border-radius: 20rpx;
+  color: #ffffff;
+}
+
+.nav-icon {
+  font-size: 48rpx;
+  line-height: 1;
+}
+
+.nav-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Banner */
+.banner {
+  min-height: 180rpx;
+  padding: 34rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #005caa 0%, #0086f6 54%, #4daaff 100%);
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8rpx;
+}
+
+.banner-title {
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.banner-sub {
+  margin-top: 12rpx;
+  max-width: 520rpx;
+  line-height: 1.5;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.banner-badge {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 800;
+  font-size: 24rpx;
+}
+
+/* 服务推荐 */
+.service-desc {
+  margin: 16rpx 0 8rpx;
+  line-height: 1.6;
+}
+
+.actions {
+  margin-top: 18rpx;
+}
+
+.mini-actions {
+  gap: 22rpx;
+  color: #0086f6;
+  font-weight: 700;
+}
+
+/* 推荐地陪 */
+.guide-scroll {
+  white-space: nowrap;
+}
+
+.guide-row {
+  display: flex;
+  gap: 18rpx;
+}
+
+.guide-card {
+  width: 220rpx;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+/* 消息通知 */
+.notice {
+  margin-bottom: 16rpx;
+}
+
+/* 紧急呼叫 */
+.emergency-entry {
+  margin-top: 32rpx;
+}

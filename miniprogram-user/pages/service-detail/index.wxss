@@ -1,0 +1,40 @@
+.media-card {
+  min-height: 280rpx;
+  padding: 34rpx;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #e6f2ff, #ffffff 48%, #d6ebff);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.media-label {
+  width: fit-content;
+  margin-bottom: 18rpx;
+  padding: 10rpx 16rpx;
+  border-radius: 8rpx;
+  background: #0086f6;
+  color: #ffffff;
+  font-size: 24rpx;
+}
+
+.detail,
+.rule,
+.review {
+  margin-top: 16rpx;
+  line-height: 1.7;
+}
+
+.guide-line {
+  gap: 18rpx;
+}
+
+.bottom-actions {
+  position: fixed;
+  left: 28rpx;
+  right: 28rpx;
+  bottom: 32rpx;
+  display: grid;
+  grid-template-columns: 220rpx 1fr;
+  gap: 18rpx;
+}

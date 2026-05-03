@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="card">
+    <view class="between">
+      <view>
+        <view class="title">{{order.serviceName}}</view>
+        <view class="muted">{{order.guideName}} · {{order.time}}</view>
+      </view>
+      <text class="tag danger">{{order.status}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="between">
+      <text>支付与退款</text>
+      <text class="price">微信支付 ¥{{order.amount}}</text>
+    </view>
+    <view class="between line">
+      <text>退款进度与明细</text>
+      <text class="muted">¥{{order.refund}}</text>
+    </view>
+    <view class="between line">
+      <text>超时计费查看</text>
+      <text class="muted">¥{{order.overtime}}</text>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">服务进度</view>
+    <view class="timeline-item" wx:for="{{order.progress}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">在线联系地陪</view>
+    <view class="muted detail">服务开始前可确认集合点、特殊需求和行程节奏。</view>
+    <view class="grid-2">
+      <view class="button secondary" data-title="已呼叫地陪" bindtap="showAction">联系地陪</view>
+      <view class="button secondary" data-title="已提交改期申请" bindtap="showAction">申请改期</view>
+      <view class="button secondary" data-title="已提交取消申请" bindtap="showAction">取消订单</view>
+      <view class="button secondary" data-title="已发起退款申请" bindtap="showAction">申请退款</view>
+    </view>
+  </view>
+
+  <view class="grid-2 section">
+    <view class="button warn" bindtap="goEmergency">紧急呼叫</view>
+    <view class="button" bindtap="goReview">评价服务</view>
+  </view>
+</view>

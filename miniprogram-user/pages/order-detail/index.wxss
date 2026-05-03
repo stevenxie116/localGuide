@@ -1,0 +1,15 @@
+.line {
+  margin-top: 18rpx;
+}
+
+.detail {
+  margin: 14rpx 0 20rpx;
+  line-height: 1.7;
+}
+
+.timeline-item {
+  margin-top: 18rpx;
+  padding-left: 24rpx;
+  border-left: 6rpx solid #0086f6;
+  color: #4c565c;
+}

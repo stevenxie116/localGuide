@@ -1,0 +1,15 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.avatar.large {
+  width: 130rpx;
+  height: 130rpx;
+  font-size: 50rpx;
+}
+
+.metric {
+  text-align: center;
+}

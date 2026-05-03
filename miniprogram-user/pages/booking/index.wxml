@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="card">
+    <view class="h2">{{service.name}}</view>
+    <view class="muted tiny">{{service.category}} · {{service.duration}}</view>
+    <view class="price booking-price">¥{{service.price}}</view>
+  </view>
+
+  <view class="card section form">
+    <view class="field">
+      <view class="label">地陪查看与选择</view>
+      <picker mode="selector" range="{{guides}}" range-key="name" value="{{guideIndex}}" bindchange="chooseGuide">
+        <view class="select">{{guides[guideIndex].name}} · {{guides[guideIndex].level}}</view>
+      </picker>
+    </view>
+
+    <view class="field grid-2">
+      <view>
+        <view class="label">预约日期</view>
+        <picker mode="date" value="{{date}}" bindchange="chooseDate">
+          <view class="select">{{date}}</view>
+        </picker>
+      </view>
+      <view>
+        <view class="label">预约时间</view>
+        <picker mode="time" value="{{time}}" bindchange="chooseTime">
+          <view class="select">{{time}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">出行人数</view>
+      <view class="people">
+        <view class="counter" data-delta="-1" bindtap="changePeople">-</view>
+        <view class="people-num">{{people}}</view>
+        <view class="counter" data-delta="1" bindtap="changePeople">+</view>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="between">
+        <view>
+          <view class="label">银发用户无障碍需求</view>
+          <view class="muted tiny">勾选后地陪会确认电梯、轮椅和休息点。</view>
+        </view>
+        <switch checked="{{accessibility}}" bindchange="toggleAccessibility" />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">亲子用户儿童年龄</view>
+      <input class="input" placeholder="例如：6岁、9岁" bindinput="onChildAge" />
+    </view>
+
+    <view class="field">
+      <view class="label">特殊需求</view>
+      <textarea class="textarea" placeholder="填写行程偏好、身体情况、饮食禁忌等" bindinput="onNeeds" />
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">订单调整</view>
+    <view class="muted rule">提前24小时免费改期、取消订单；支付超时改期手续费后可再次调整。</view>
+  </view>
+
+  <view class="button section" bindtap="submitOrder">提交订单并微信支付</view>
+</view>

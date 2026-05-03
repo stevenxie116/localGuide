@@ -3,6 +3,18 @@ import { Module } from '@nestjs/common';
 
 import { ProxyController } from './proxy.controller';
 import { ProxyService } from './proxy.service';
+import {
+  COMMON_SERVICE_URL_PROVIDER,
+  DATA_ANALYSIS_SERVICE_URL_PROVIDER,
+  EMERGENCY_SERVICE_URL_PROVIDER,
+  ESCORT_SERVICE_URL_PROVIDER,
+  EVALUATION_SERVICE_URL_PROVIDER,
+  INTERNAL_TOKEN_PROVIDER,
+  ORDER_SERVICE_URL_PROVIDER,
+  PAYMENT_SERVICE_URL_PROVIDER,
+  SERVICE_BOOKING_SERVICE_URL_PROVIDER,
+  USER_SERVICE_URL_PROVIDER,
+} from './proxy.tokens';
 
 function requireEnv(name: string, forbiddenValues: string[] = []): string {
   const value = process.env[name];
@@ -14,17 +26,6 @@ function requireEnv(name: string, forbiddenValues: string[] = []): string {
   }
   return value;
 }
-
-export const INTERNAL_TOKEN_PROVIDER = Symbol('INTERNAL_TOKEN');
-export const USER_SERVICE_URL_PROVIDER = Symbol('USER_SERVICE_URL');
-export const ESCORT_SERVICE_URL_PROVIDER = Symbol('ESCORT_SERVICE_URL');
-export const SERVICE_BOOKING_SERVICE_URL_PROVIDER = Symbol('SERVICE_BOOKING_SERVICE_URL');
-export const ORDER_SERVICE_URL_PROVIDER = Symbol('ORDER_SERVICE_URL');
-export const PAYMENT_SERVICE_URL_PROVIDER = Symbol('PAYMENT_SERVICE_URL');
-export const EMERGENCY_SERVICE_URL_PROVIDER = Symbol('EMERGENCY_SERVICE_URL');
-export const EVALUATION_SERVICE_URL_PROVIDER = Symbol('EVALUATION_SERVICE_URL');
-export const DATA_ANALYSIS_SERVICE_URL_PROVIDER = Symbol('DATA_ANALYSIS_SERVICE_URL');
-export const COMMON_SERVICE_URL_PROVIDER = Symbol('COMMON_SERVICE_URL');
 
 @Module({
   imports: [

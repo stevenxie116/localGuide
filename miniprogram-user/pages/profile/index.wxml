@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="card profile-card">
+    <view class="avatar large">{{user.initial}}</view>
+    <view>
+      <view class="title">{{user.nickname}}</view>
+      <view class="muted">{{user.phone}} · 实名认证 {{user.idVerified ? "已完成" : "未完成"}}</view>
+      <view class="tag">用户分级：{{user.level}}</view>
+    </view>
+  </view>
+
+  <view class="section grid-2">
+    <view class="card metric">
+      <view class="title">{{user.points}}</view>
+      <view class="muted tiny">积分</view>
+    </view>
+    <view class="card metric">
+      <view class="title">{{favoritesCount}}</view>
+      <view class="muted tiny">收藏服务</view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">VIP权益</view>
+    <view>
+      <text class="tag warn" wx:for="{{vipBenefits}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">紧急联系人</view>
+    <view class="card between" wx:for="{{contacts}}" wx:key="phone">
+      <view>
+        <view class="h2">{{item.name}}</view>
+        <view class="muted tiny">{{item.relation}} · {{item.phone}}</view>
+      </view>
+      <text class="muted">编辑</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">收藏功能</view>
+    <view class="card between" wx:for="{{favorites}}" wx:key="id">
+      <view>
+        <view class="h2">{{item.name}}</view>
+        <view class="muted tiny">{{item.category}} · ¥{{item.price}}</view>
+      </view>
+      <text class="tag">收藏</text>
+    </view>
+  </view>
+
+  <view class="section grid-2">
+    <view class="button secondary" bindtap="goMessages">消息通知</view>
+    <view class="button secondary" bindtap="goReview">投诉反馈</view>
+    <view class="button" bindtap="goSettings">个人信息管理</view>
+    <view class="button secondary" bindtap="goSettings">权限管理</view>
+  </view>
+</view>

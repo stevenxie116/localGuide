@@ -53,9 +53,12 @@ Thumbs.db
 
 # === temp / cache ===
 .tmp/
+.tmp-*
+.claude/
 .cache/
 tmp/
 temp/
+nul
 
 # === docker / k8s ===
 docker-compose.override.yml
@@ -64,6 +67,8 @@ docker-compose.override.yml
 apps/miniprogram-*/miniprogram_npm/
 apps/miniprogram-*/project.private.config.json
 apps/miniprogram-*/.project.private.config.json
+miniprogram-*/project.private.config.json
+miniprogram-*/.project.private.config.json
 
 # === PC 前端 ===
 apps/admin-web/stats.html

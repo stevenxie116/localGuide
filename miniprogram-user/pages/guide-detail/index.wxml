@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="card profile-head">
+    <view class="avatar large">{{guide.initial}}</view>
+    <view>
+      <view class="title">{{guide.name}}</view>
+      <view class="muted">{{guide.level}} · {{guide.orders}}单 · {{guide.rating}}分</view>
+      <view class="tag">实名认证</view>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">个人资料</view>
+    <view class="muted intro">{{guide.intro}}</view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">技能认证</view>
+    <view>
+      <text class="tag" wx:for="{{guide.skills}}" wx:key="*this">{{item}}</text>
+      <text class="tag gray" wx:for="{{guide.certifications}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">可预约服务</view>
+    <view class="card between" wx:for="{{services}}" wx:key="id">
+      <view>
+        <view class="h2">{{item.name}}</view>
+        <view class="muted tiny">{{item.duration}} · {{item.category}}</view>
+      </view>
+      <view class="price">¥{{item.price}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">服务评价</view>
+    <view class="card" wx:for="{{reviews}}" wx:key="id">
+      <view class="between">
+        <text class="h2">{{item.user}}</text>
+        <text class="price">{{item.score}}分</text>
+      </view>
+      <view class="muted intro">{{item.content}}</view>
+    </view>
+  </view>
+
+  <view class="button section" bindtap="goBooking">选择该地陪预订</view>
+</view>

@@ -1,0 +1,16 @@
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.avatar.large {
+  width: 132rpx;
+  height: 132rpx;
+  font-size: 52rpx;
+}
+
+.intro {
+  margin-top: 14rpx;
+  line-height: 1.7;
+}

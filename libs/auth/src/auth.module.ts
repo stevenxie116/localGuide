@@ -21,7 +21,7 @@ export class AuthModule {
         JwtAuthGuard,
         RolesGuard,
       ],
-      exports: [AppJwtService, JwtAuthGuard, RolesGuard],
+      exports: [JWT_OPTIONS, AppJwtService, JwtAuthGuard, RolesGuard],
     };
   }
 
@@ -33,7 +33,7 @@ export class AuthModule {
         HeaderUserGuard,
         RolesGuard,
       ],
-      exports: [HeaderUserGuard, RolesGuard],
+      exports: [DOWNSTREAM_AUTH_OPTIONS, HeaderUserGuard, RolesGuard],
     };
   }
 }

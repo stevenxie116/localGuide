@@ -1,0 +1,100 @@
+<view class="page home">
+  <!-- 顶部蓝色区域 -->
+  <view class="header-blue">
+    <view class="header-bar">
+      <view class="location">
+        <text class="loc-icon">📍</text>
+        <text class="loc-text">北京</text>
+        <text class="loc-arrow">▼</text>
+      </view>
+      <view class="header-actions">
+        <text class="h-action-icon">🔔</text>
+        <text class="h-action-icon">💬</text>
+      </view>
+    </view>
+
+    <!-- 搜索框 -->
+    <view class="search-box" bindtap="goServices">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索服务/地陪/目的地</text>
+    </view>
+  </view>
+
+  <!-- 功能导航 -->
+  <view class="nav-grid">
+    <view class="nav-item" wx:for="{{navButtons}}" wx:key="id" data-category="{{item.id}}" bindtap="goServices" style="background: {{item.gradient}};">
+      <text class="nav-icon">{{item.icon}}</text>
+      <text class="nav-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 促销 Banner -->
+  <view class="banner card" bindtap="goServices">
+    <view class="banner-content">
+      <view class="banner-title">安心地陪 按需匹配</view>
+      <view class="banner-sub">覆盖旅行陪同、银发慢游、亲子研学和夜间安全护送</view>
+    </view>
+    <view class="banner-badge">VIP</view>
+  </view>
+
+  <!-- 服务推荐 -->
+  <view class="section">
+    <view class="section-title">
+      <text>服务推荐</text>
+      <text class="tiny muted" bindtap="goServices">查看全部</text>
+    </view>
+    <view class="list-gap">
+      <view class="card service" wx:for="{{services}}" wx:key="id">
+        <view class="between">
+          <view>
+            <view class="h2">{{item.name}}</view>
+            <view class="muted tiny">{{item.category}} · {{item.duration}} · {{item.media}}</view>
+          </view>
+          <view class="price">¥{{item.price}}</view>
+        </view>
+        <view class="muted service-desc">{{item.desc}}</view>
+        <view>
+          <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="between actions">
+          <text class="tiny muted">评分 {{item.rating}} · {{item.orders}}单</text>
+          <view class="row mini-actions">
+            <text data-id="{{item.id}}" bindtap="goServiceDetail">详情</text>
+            <text data-id="{{item.id}}" bindtap="goBooking">预订</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐地陪 -->
+  <view class="section">
+    <view class="section-title">推荐地陪</view>
+    <scroll-view scroll-x class="guide-scroll">
+      <view class="guide-row">
+        <view class="card guide-card" wx:for="{{guides}}" wx:key="id" data-id="{{item.id}}" bindtap="goGuideDetail">
+          <view class="avatar">{{item.initial}}</view>
+          <view class="h2">{{item.name}}</view>
+          <view class="muted tiny">{{item.level}} · {{item.orders}}单</view>
+          <view class="tiny">评分 {{item.rating}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 消息通知 -->
+  <view class="section">
+    <view class="section-title">
+      <text>消息通知</text>
+      <text class="tiny muted" bindtap="goMessages">查看全部</text>
+    </view>
+    <view class="card notice" wx:for="{{notifications}}" wx:key="id">
+      <view class="h2">{{item.type}}</view>
+      <view>{{item.title}}</view>
+      <view class="muted tiny">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <!-- 紧急呼叫 -->
+  <view class="button warn emergency-entry" bindtap="goEmergency">紧急呼叫 / 位置共享</view>
+</view>

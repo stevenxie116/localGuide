@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="media-card">
+    <view class="media-label">{{service.media}}</view>
+    <view class="title">{{service.name}}</view>
+    <view class="muted">{{service.category}} · {{service.duration}} · {{service.crowd}}</view>
+  </view>
+
+  <view class="card section">
+    <view class="between">
+      <view>
+        <view class="h2">服务展示</view>
+        <view class="muted tiny">支持图文、短视频查看服务详情。</view>
+      </view>
+      <view class="price">¥{{service.price}}</view>
+    </view>
+    <view class="detail">{{service.desc}}</view>
+    <view>
+      <text class="tag" wx:for="{{service.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">订单调整规则</view>
+    <view class="rule">提前24小时免费改期或取消订单。</view>
+    <view class="rule">不足24小时改期需支付超时改期手续费。</view>
+    <view class="rule">退款按平台规则展示退款进度与明细。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">可选地陪</view>
+    <view class="list-gap">
+      <view class="card between" wx:for="{{guides}}" wx:key="id" data-id="{{item.id}}" bindtap="goGuide">
+        <view class="row guide-line">
+          <view class="avatar">{{item.initial}}</view>
+          <view>
+            <view class="h2">{{item.name}}</view>
+            <view class="muted tiny">{{item.level}} · 技能认证 {{item.certificationCount}}项</view>
+            <view class="tiny">评价 {{item.rating}} · 接单量 {{item.orders}}</view>
+          </view>
+        </view>
+        <text class="muted">查看</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">评价查看</view>
+    <view class="card" wx:for="{{reviews}}" wx:key="id">
+      <view class="between">
+        <text class="h2">{{item.user}}</text>
+        <text class="price">{{item.score}}分</text>
+      </view>
+      <view class="muted review">{{item.content}}</view>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <view class="button secondary" bindtap="toggleFavorite">{{favorited ? "已收藏" : "收藏"}}</view>
+    <view class="button" bindtap="goBooking">在线预订</view>
+  </view>
+</view>

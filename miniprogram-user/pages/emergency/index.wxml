@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="sos-card">
+    <view class="muted">服务过程中可快速对接平台后台与地陪</view>
+    <view class="sos-button" bindtap="callEmergency">紧急呼叫</view>
+    <view class="sos-sub">同步紧急联系人信息，后台立即响应。</view>
+  </view>
+
+  <view class="card section">
+    <view class="between">
+      <view>
+        <view class="h2">位置共享</view>
+        <view class="muted tiny">夜间安全护送场景下，查看地陪实时位置，同步位置给紧急联系人。</view>
+      </view>
+      <switch checked="{{sharing}}" bindchange="toggleSharing" />
+    </view>
+    <view class="map-box">实时位置共享已{{sharing ? "开启" : "关闭"}}</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">紧急联系人</view>
+    <view class="card between" wx:for="{{contacts}}" wx:key="phone">
+      <view>
+        <view class="h2">{{item.name}}</view>
+        <view class="muted tiny">{{item.relation}} · {{item.phone}}</view>
+      </view>
+      <text class="tag danger">同步</text>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="h2">应急反馈</view>
+    <textarea class="textarea feedback" placeholder="描述现场情况、处理反馈或后续诉求" bindinput="onFeedback" />
+    <view class="button" bindtap="submitFeedback">提交应急事件处理反馈</view>
+  </view>
+</view>
